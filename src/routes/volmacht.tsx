@@ -30,8 +30,7 @@ export const Route = createFileRoute("/volmacht")({
       { property: "og:title", content: "Volmacht geven aan ZADIASSURE" },
       {
         property: "og:description",
-        content:
-          "Kies zelf welke bevoegdheden je toevertrouwt en onderteken je volmacht digitaal.",
+        content: "Kies zelf welke bevoegdheden je toevertrouwt en onderteken je volmacht digitaal.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,16 +51,14 @@ function MandatePage() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "invalid">("idle");
 
   function toggle(scope: MandateScope) {
-    setScopes((prev) =>
-      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope],
-    );
+    setScopes((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const value = (key: string) => String(form.get(key) ?? "").trim();
-    if (!signature || !consent || scopes.length === 0 || !value("signed_full_name")) {
+    if (!signature || !consent || scopes.length === 0 || !value("signed_full_name") || !value("applicant_phone")) {
       setState("invalid");
       return;
     }
@@ -114,9 +111,7 @@ function MandatePage() {
           {state === "done" ? (
             <div className="rounded-3xl border border-border bg-card p-8 shadow-soft">
               <CheckCircle2 className="h-9 w-9 text-accent" />
-              <h2 className="mt-4 font-heading text-xl font-bold text-foreground">
-                {t.page.success}
-              </h2>
+              <h2 className="mt-4 font-heading text-xl font-bold text-foreground">{t.page.success}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{t.page.successText}</p>
             </div>
           ) : (
@@ -129,15 +124,13 @@ function MandatePage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label={t.page.fullName} name="applicant_name" required />
                 <FormField label={t.page.email} name="applicant_email" type="email" required />
-                <FormField label={t.page.phone} name="applicant_phone" />
+                <FormField label={t.page.phone} name="applicant_phone" type="tel" required />
                 <FormField label={t.page.birthDate} name="applicant_birth_date" type="date" />
                 <FormField label={t.page.address} name="applicant_address" className="sm:col-span-2" />
               </div>
 
               <fieldset className="space-y-3">
-                <legend className="font-heading text-base font-semibold text-foreground">
-                  {t.page.scopeTitle}
-                </legend>
+                <legend className="font-heading text-base font-semibold text-foreground">{t.page.scopeTitle}</legend>
                 <p className="text-xs text-muted-foreground">{t.page.scopeHint}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {MANDATE_SCOPES.map((scope) => (
@@ -145,10 +138,7 @@ function MandatePage() {
                       key={scope}
                       className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background p-3 text-sm text-foreground"
                     >
-                      <Checkbox
-                        checked={scopes.includes(scope)}
-                        onCheckedChange={() => toggle(scope)}
-                      />
+                      <Checkbox checked={scopes.includes(scope)} onCheckedChange={() => toggle(scope)} />
                       <span>{t.scopes[scope]}</span>
                     </label>
                   ))}
@@ -161,23 +151,15 @@ function MandatePage() {
               </div>
 
               <fieldset className="grid gap-4 sm:grid-cols-2">
-                <legend className="mb-2 font-heading text-base font-semibold text-foreground">
-                  {t.page.period}
-                </legend>
+                <legend className="mb-2 font-heading text-base font-semibold text-foreground">{t.page.period}</legend>
                 <FormField label={t.page.startsOn} name="starts_on" type="date" />
                 <FormField label={t.page.endsOn} name="ends_on" type="date" />
               </fieldset>
 
               <div className="space-y-3">
-                <h3 className="font-heading text-base font-semibold text-foreground">
-                  {t.page.signatureTitle}
-                </h3>
+                <h3 className="font-heading text-base font-semibold text-foreground">{t.page.signatureTitle}</h3>
                 <FormField label={t.page.signedName} name="signed_full_name" required />
-                <SignaturePad
-                  onChange={setSignature}
-                  clearLabel={t.page.clear}
-                  hint={t.page.signatureHint}
-                />
+                <SignaturePad onChange={setSignature} clearLabel={t.page.clear} hint={t.page.signatureHint} />
               </div>
 
               <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
