@@ -15,9 +15,7 @@ export const listLegislation = createServerFn({ method: "GET" }).handler(async (
 });
 
 export const getLegislation = createServerFn({ method: "GET" })
-  .inputValidator((input: { slug: string }) =>
-    z.object({ slug: z.string().trim().min(1).max(120) }).parse(input),
-  )
+  .inputValidator((input: { slug: string }) => z.object({ slug: z.string().trim().min(1).max(120) }).parse(input))
   .handler(async ({ data }) => {
     const { publicClient, LEGISLATION_COLUMNS } = await import("./library.server");
     const { data: row } = await publicClient()
@@ -42,9 +40,7 @@ export const listForms = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const getForm = createServerFn({ method: "GET" })
-  .inputValidator((input: { slug: string }) =>
-    z.object({ slug: z.string().trim().min(1).max(120) }).parse(input),
-  )
+  .inputValidator((input: { slug: string }) => z.object({ slug: z.string().trim().min(1).max(120) }).parse(input))
   .handler(async ({ data }) => {
     const { publicClient, FORM_COLUMNS } = await import("./library.server");
     const { data: row } = await publicClient()
@@ -81,7 +77,6 @@ export const submitRequest = createServerFn({ method: "POST" })
           )
           .max(5)
           .default([]),
-
       })
       .parse(input),
   )
@@ -106,7 +101,12 @@ export const submitRequest = createServerFn({ method: "POST" })
     for (const file of data.attachments) {
       const bytes = Uint8Array.from(atob(file.data), (c) => c.charCodeAt(0));
       if (bytes.byteLength > 8 * 1024 * 1024) return { ok: false as const };
-      const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") ?? "bin";
+      const ext =
+        file.name
+          .split(".")
+          .pop()
+          ?.toLowerCase()
+          .replace(/[^a-z0-9]/g, "") ?? "bin";
       const path = `${folder}/${stored.length + 1}.${ext}`;
       const { error: upErr } = await supabaseAdmin.storage
         .from("request-uploads")
@@ -151,21 +151,29 @@ export const submitContact = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error } = await supabaseAdmin.from("form_submissions").insert({
-      template_id: null,
-      template_slug: "contact",
-      status: "new",
-      full_name: data.fullName,
-      email: data.email,
-      phone: data.phone,
-      language: data.language,
-      audience: data.audience,
-      message: data.message,
-      answers: { city: data.city, topic: data.topic },
-      attachments: [],
-    }).select("id, created_at").single();
+    const { data: row, error } = await supabaseAdmin
+      .from("form_submissions")
+      .insert({
+        template_id: null,
+        template_slug: "contact",
+        status: "new",
+        full_name: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        language: data.language,
+        audience: data.audience,
+        message: data.message,
+        answers: { city: data.city, topic: data.topic },
+        attachments: [],
+      })
+      .select("id, created_at")
+      .single();
     if (error || !row) return { ok: false as const };
-    const { notifyOwners } = await import("./contactPdf.server");
-    await notifyOwners({ id: row.id, createdAt: row.created_at, ...data });
+    try {
+      const { notifyOwners } = await import("./contactPdf.server");
+      await notifyOwners({ id: row.id, createdAt: row.created_at, ...data });
+    } catch (err) {
+      console.error("[contact] owner notification failed", err);
+    }
     return { ok: true as const };
   });
