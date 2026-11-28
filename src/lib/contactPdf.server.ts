@@ -1,6 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
-export const OWNER_EMAILS = ["info@zadiassure.be", "zadiassure.markteting@gmail.com"];
+export const OWNER_EMAILS = ["info@zadiassure.be", "marketing.zadiassure@gmail.com"];
 
 export interface ContactPdfData {
   id: string;
@@ -49,13 +49,19 @@ export async function buildContactPdf(d: ContactPdfData): Promise<Uint8Array> {
   const words = safe(d.message).split(/(\s+)/);
   let line = "";
   const flush = () => {
-    if (y < 50) { page = pdf.addPage([595, 842]); y = 790; }
+    if (y < 50) {
+      page = pdf.addPage([595, 842]);
+      y = 790;
+    }
     page.drawText(line, { x: 50, y, size: 10, font });
     y -= 14;
     line = "";
   };
   for (const w of words) {
-    if (w.includes("\n")) { for (let i = 0; i < (w.match(/\n/g)?.length ?? 0); i++) flush(); continue; }
+    if (w.includes("\n")) {
+      for (let i = 0; i < (w.match(/\n/g)?.length ?? 0); i++) flush();
+      continue;
+    }
     if (font.widthOfTextAtSize(line + w, 10) > 495) flush();
     line += line === "" ? w.trimStart() : w;
   }
@@ -68,9 +74,13 @@ export async function storeContactPdf(d: ContactPdfData) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const bytes = await buildContactPdf(d);
   const path = `${d.createdAt.slice(0, 7)}/${d.id}.pdf`;
-  const { error } = await supabaseAdmin.storage.from("contact-pdfs").upload(path, bytes, { contentType: "application/pdf", upsert: true });
+  const { error } = await supabaseAdmin.storage
+    .from("contact-pdfs")
+    .upload(path, bytes, { contentType: "application/pdf", upsert: true });
   if (error) throw error;
-  const { data, error: e2 } = await supabaseAdmin.storage.from("contact-pdfs").createSignedUrl(path, 60 * 60 * 24 * 365);
+  const { data, error: e2 } = await supabaseAdmin.storage
+    .from("contact-pdfs")
+    .createSignedUrl(path, 60 * 60 * 24 * 365);
   if (e2 || !data) throw e2 ?? new Error("signed url failed");
   return data.signedUrl;
 }
