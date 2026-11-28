@@ -46,12 +46,11 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-
   const schema = z.object({
     lastName: z.string().trim().min(1, f.errorRequired).max(100),
     firstName: z.string().trim().min(1, f.errorRequired).max(100),
     email: z.string().trim().min(1, f.errorRequired).max(255).email(f.errorEmail),
-    phone: z.string().trim().max(40),
+    phone: z.string().trim().min(1, f.errorRequired).max(40),
     city: z.string().trim().min(1, f.errorRequired).max(100),
     profile: z.string().min(1, f.errorRequired),
     topic: z.string().max(120),
@@ -97,7 +96,6 @@ export function ContactForm() {
     }
   };
 
-
   if (state === "success") {
     return (
       <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
@@ -132,22 +130,44 @@ export function ContactForm() {
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="lastName">{f.lastName} *</Label>
-          <Input id="lastName" value={values.lastName} onChange={(e) => set("lastName", e.target.value)} className="mt-1.5" />
+          <Input
+            id="lastName"
+            value={values.lastName}
+            onChange={(e) => set("lastName", e.target.value)}
+            className="mt-1.5"
+          />
           {fieldError("lastName")}
         </div>
         <div>
           <Label htmlFor="firstName">{f.firstName} *</Label>
-          <Input id="firstName" value={values.firstName} onChange={(e) => set("firstName", e.target.value)} className="mt-1.5" />
+          <Input
+            id="firstName"
+            value={values.firstName}
+            onChange={(e) => set("firstName", e.target.value)}
+            className="mt-1.5"
+          />
           {fieldError("firstName")}
         </div>
         <div>
           <Label htmlFor="email">{f.email} *</Label>
-          <Input id="email" type="email" value={values.email} onChange={(e) => set("email", e.target.value)} className="mt-1.5" />
+          <Input
+            id="email"
+            type="email"
+            value={values.email}
+            onChange={(e) => set("email", e.target.value)}
+            className="mt-1.5"
+          />
           {fieldError("email")}
         </div>
         <div>
-          <Label htmlFor="phone">{f.phone}</Label>
-          <Input id="phone" type="tel" value={values.phone} onChange={(e) => set("phone", e.target.value)} className="mt-1.5" />
+          <Label htmlFor="phone">{f.phone} *</Label>
+          <Input
+            id="phone"
+            type="tel"
+            value={values.phone}
+            onChange={(e) => set("phone", e.target.value)}
+            className="mt-1.5"
+          />
           {fieldError("phone")}
         </div>
         <div>
@@ -247,14 +267,12 @@ export function ContactForm() {
       {state === "error" && (
         <p className="mt-4 text-sm font-medium text-destructive" role="alert">
           {locale === "fr"
-
             ? "L'envoi a échoué. Réessayez ou contactez-nous par téléphone."
             : locale === "en"
               ? "Sending failed. Please try again or contact us by phone."
               : "Verzenden is mislukt. Probeer opnieuw of bel ons."}
         </p>
       )}
-
     </form>
   );
 }
