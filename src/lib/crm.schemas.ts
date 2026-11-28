@@ -3,21 +3,8 @@ import { z } from "zod";
 export const LANGS = ["nl", "fr", "en"] as const;
 export const PRIORITIES = ["low", "normal", "high", "urgent"] as const;
 export const TASK_STATUSES = ["todo", "in_progress", "waiting", "completed", "cancelled"] as const;
-export const DOC_STATUSES = [
-  "requested",
-  "received",
-  "under_review",
-  "approved",
-  "rejected",
-  "expired",
-] as const;
-export const CLIENT_TYPES = [
-  "individual",
-  "family",
-  "self_employed",
-  "organization",
-  "other",
-] as const;
+export const DOC_STATUSES = ["requested", "received", "under_review", "approved", "rejected", "expired"] as const;
+export const CLIENT_TYPES = ["individual", "family", "self_employed", "organization", "other"] as const;
 export const CONTACT_PREFS = ["email", "phone", "whatsapp", "post", "portal"] as const;
 
 const optionalDate = z
@@ -133,22 +120,9 @@ export const MANDATE_SCOPE_KEYS = [
   "other",
 ] as const;
 
-export const MANDATE_STATUS_KEYS = [
-  "pending_signature",
-  "signed",
-  "active",
-  "revoked",
-  "expired",
-] as const;
+export const MANDATE_STATUS_KEYS = ["pending_signature", "signed", "active", "revoked", "expired"] as const;
 
-export const CRM_ROLE_KEYS = [
-  "owner",
-  "admin",
-  "manager",
-  "case_manager",
-  "employee",
-  "partner",
-] as const;
+export const CRM_ROLE_KEYS = ["owner", "admin", "manager", "case_manager", "employee", "partner"] as const;
 
 export const mandateSchema = z.object({
   id: z.string().uuid().optional(),
@@ -169,7 +143,7 @@ export type MandateInput = z.infer<typeof mandateSchema>;
 export const publicMandateSchema = z.object({
   applicant_name: z.string().trim().min(2).max(160),
   applicant_email: z.string().trim().email().max(255),
-  applicant_phone: z.string().trim().max(40).default(""),
+  applicant_phone: z.string().trim().min(1).max(40),
   applicant_address: z.string().trim().max(240).default(""),
   applicant_birth_date: optionalDate,
   scope: z.array(z.enum(MANDATE_SCOPE_KEYS)).min(1).max(8),
@@ -210,7 +184,13 @@ export const appointmentSchema = z.object({
 export type AppointmentInput = z.infer<typeof appointmentSchema>;
 
 export const agendaRangeSchema = z.object({
-  from: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
-  to: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
+  from: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/),
+  to: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/),
   mine: z.boolean().default(false),
 });
