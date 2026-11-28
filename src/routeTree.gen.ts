@@ -16,41 +16,24 @@ import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorw
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiebeleidRouteImport } from './routes/cookiebeleid'
-import { Route as CrmRouteImport } from './routes/crm'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as OverZadiassureRouteImport } from './routes/over-zadiassure'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacybeleidRouteImport } from './routes/privacybeleid'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as UitnodigingRouteImport } from './routes/uitnodiging'
 import { Route as VolmachtRouteImport } from './routes/volmacht'
 import { Route as VoorWieRouteImport } from './routes/voor-wie'
 import { Route as AuthenticatedBeheerRouteImport } from './routes/_authenticated/beheer'
 import { Route as AanpakSlugRouteImport } from './routes/aanpak.$slug'
 import { Route as BegeleidingIndexRouteImport } from './routes/begeleiding.index'
 import { Route as BegeleidingSlugRouteImport } from './routes/begeleiding.$slug'
-import { Route as CrmIndexRouteImport } from './routes/crm.index'
-import { Route as CrmAgendaRouteImport } from './routes/crm.agenda'
-import { Route as CrmInboxRouteImport } from './routes/crm.inbox'
-import { Route as CrmMandatesRouteImport } from './routes/crm.mandates'
-import { Route as CrmSettingsRouteImport } from './routes/crm.settings'
-import { Route as CrmTeamRouteImport } from './routes/crm.team'
 import { Route as DocumentenIndexRouteImport } from './routes/documenten.index'
 import { Route as DocumentenSlugRouteImport } from './routes/documenten.$slug'
-import { Route as DocumentenTokenRouteImport } from './routes/documenten.$token'
 import { Route as KenniscentrumIndexRouteImport } from './routes/kenniscentrum.index'
 import { Route as KenniscentrumSlugRouteImport } from './routes/kenniscentrum.$slug'
 import { Route as WetgevingIndexRouteImport } from './routes/wetgeving.index'
 import { Route as WetgevingSlugRouteImport } from './routes/wetgeving.$slug'
-import { Route as CrmCasesIdRouteImport } from './routes/crm.cases.$id'
-import { Route as CrmClientsIndexRouteImport } from './routes/crm.clients.index'
-import { Route as CrmClientsIdRouteImport } from './routes/crm.clients.$id'
-import { Route as CrmPrintIdRouteImport } from './routes/crm.print.$id'
-import { Route as OauthGoogleReturnRouteImport } from './routes/oauth.google.return'
-import { Route as ApiOauthGoogleCalendarReturnRouteImport } from './routes/api/oauth/google-calendar/return'
-import { Route as ApiPublicAgendaTokenDoticsRouteImport } from './routes/api/public/agenda.$token[.]ics'
 import { Route as ApiPublicCronRemindersRouteImport } from './routes/api/public/cron/reminders'
-import { Route as ApiPublicUploadTokenRouteImport } from './routes/api/public/upload.$token'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -90,11 +73,6 @@ const CookiebeleidRoute = CookiebeleidRouteImport.update({
   path: '/cookiebeleid',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CrmRoute = CrmRouteImport.update({
-  id: '/crm',
-  path: '/crm',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -118,11 +96,6 @@ const PrivacybeleidRoute = PrivacybeleidRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UitnodigingRoute = UitnodigingRouteImport.update({
-  id: '/uitnodiging',
-  path: '/uitnodiging',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VolmachtRoute = VolmachtRouteImport.update({
@@ -155,36 +128,6 @@ const BegeleidingSlugRoute = BegeleidingSlugRouteImport.update({
   path: '/begeleiding/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CrmIndexRoute = CrmIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmAgendaRoute = CrmAgendaRouteImport.update({
-  id: '/agenda',
-  path: '/agenda',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmInboxRoute = CrmInboxRouteImport.update({
-  id: '/inbox',
-  path: '/inbox',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmMandatesRoute = CrmMandatesRouteImport.update({
-  id: '/mandates',
-  path: '/mandates',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmSettingsRoute = CrmSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmTeamRoute = CrmTeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => CrmRoute,
-} as any)
 const DocumentenIndexRoute = DocumentenIndexRouteImport.update({
   id: '/documenten/',
   path: '/documenten/',
@@ -193,11 +136,6 @@ const DocumentenIndexRoute = DocumentenIndexRouteImport.update({
 const DocumentenSlugRoute = DocumentenSlugRouteImport.update({
   id: '/documenten/$slug',
   path: '/documenten/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocumentenTokenRoute = DocumentenTokenRouteImport.update({
-  id: '/documenten/$token',
-  path: '/documenten/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KenniscentrumIndexRoute = KenniscentrumIndexRouteImport.update({
@@ -220,51 +158,9 @@ const WetgevingSlugRoute = WetgevingSlugRouteImport.update({
   path: '/wetgeving/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CrmCasesIdRoute = CrmCasesIdRouteImport.update({
-  id: '/cases/$id',
-  path: '/cases/$id',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmClientsIndexRoute = CrmClientsIndexRouteImport.update({
-  id: '/clients/',
-  path: '/clients/',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmClientsIdRoute = CrmClientsIdRouteImport.update({
-  id: '/clients/$id',
-  path: '/clients/$id',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmPrintIdRoute = CrmPrintIdRouteImport.update({
-  id: '/print/$id',
-  path: '/print/$id',
-  getParentRoute: () => CrmRoute,
-} as any)
-const OauthGoogleReturnRoute = OauthGoogleReturnRouteImport.update({
-  id: '/oauth/google/return',
-  path: '/oauth/google/return',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiOauthGoogleCalendarReturnRoute =
-  ApiOauthGoogleCalendarReturnRouteImport.update({
-    id: '/api/oauth/google-calendar/return',
-    path: '/api/oauth/google-calendar/return',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicAgendaTokenDoticsRoute =
-  ApiPublicAgendaTokenDoticsRouteImport.update({
-    id: '/api/public/agenda/$token.ics',
-    path: '/api/public/agenda/$token.ics',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiPublicCronRemindersRoute = ApiPublicCronRemindersRouteImport.update({
   id: '/api/public/cron/reminders',
   path: '/api/public/cron/reminders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicUploadTokenRoute = ApiPublicUploadTokenRouteImport.update({
-  id: '/api/public/upload/$token',
-  path: '/api/public/upload/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
@@ -291,41 +187,24 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/cookiebeleid': typeof CookiebeleidRoute
-  '/crm': typeof CrmRouteWithChildren
   '/faq': typeof FaqRoute
   '/over-zadiassure': typeof OverZadiassureRoute
   '/partners': typeof PartnersRoute
   '/privacybeleid': typeof PrivacybeleidRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/uitnodiging': typeof UitnodigingRoute
   '/volmacht': typeof VolmachtRoute
   '/voor-wie': typeof VoorWieRoute
   '/beheer': typeof AuthenticatedBeheerRoute
   '/aanpak/$slug': typeof AanpakSlugRoute
   '/begeleiding/$slug': typeof BegeleidingSlugRoute
-  '/crm/agenda': typeof CrmAgendaRoute
-  '/crm/inbox': typeof CrmInboxRoute
-  '/crm/mandates': typeof CrmMandatesRoute
-  '/crm/settings': typeof CrmSettingsRoute
-  '/crm/team': typeof CrmTeamRoute
   '/documenten/$slug': typeof DocumentenSlugRoute
-  '/documenten/$token': typeof DocumentenTokenRoute
   '/kenniscentrum/$slug': typeof KenniscentrumSlugRoute
   '/wetgeving/$slug': typeof WetgevingSlugRoute
   '/begeleiding/': typeof BegeleidingIndexRoute
-  '/crm/': typeof CrmIndexRoute
   '/documenten/': typeof DocumentenIndexRoute
   '/kenniscentrum/': typeof KenniscentrumIndexRoute
   '/wetgeving/': typeof WetgevingIndexRoute
-  '/crm/cases/$id': typeof CrmCasesIdRoute
-  '/crm/clients/$id': typeof CrmClientsIdRoute
-  '/crm/print/$id': typeof CrmPrintIdRoute
-  '/oauth/google/return': typeof OauthGoogleReturnRoute
-  '/crm/clients/': typeof CrmClientsIndexRoute
-  '/api/oauth/google-calendar/return': typeof ApiOauthGoogleCalendarReturnRoute
-  '/api/public/agenda/$token.ics': typeof ApiPublicAgendaTokenDoticsRoute
   '/api/public/cron/reminders': typeof ApiPublicCronRemindersRoute
-  '/api/public/upload/$token': typeof ApiPublicUploadTokenRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -342,35 +221,19 @@ export interface FileRoutesByTo {
   '/partners': typeof PartnersRoute
   '/privacybeleid': typeof PrivacybeleidRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/uitnodiging': typeof UitnodigingRoute
   '/volmacht': typeof VolmachtRoute
   '/voor-wie': typeof VoorWieRoute
   '/beheer': typeof AuthenticatedBeheerRoute
   '/aanpak/$slug': typeof AanpakSlugRoute
   '/begeleiding/$slug': typeof BegeleidingSlugRoute
-  '/crm/agenda': typeof CrmAgendaRoute
-  '/crm/inbox': typeof CrmInboxRoute
-  '/crm/mandates': typeof CrmMandatesRoute
-  '/crm/settings': typeof CrmSettingsRoute
-  '/crm/team': typeof CrmTeamRoute
   '/documenten/$slug': typeof DocumentenSlugRoute
-  '/documenten/$token': typeof DocumentenTokenRoute
   '/kenniscentrum/$slug': typeof KenniscentrumSlugRoute
   '/wetgeving/$slug': typeof WetgevingSlugRoute
   '/begeleiding': typeof BegeleidingIndexRoute
-  '/crm': typeof CrmIndexRoute
   '/documenten': typeof DocumentenIndexRoute
   '/kenniscentrum': typeof KenniscentrumIndexRoute
   '/wetgeving': typeof WetgevingIndexRoute
-  '/crm/cases/$id': typeof CrmCasesIdRoute
-  '/crm/clients/$id': typeof CrmClientsIdRoute
-  '/crm/print/$id': typeof CrmPrintIdRoute
-  '/oauth/google/return': typeof OauthGoogleReturnRoute
-  '/crm/clients': typeof CrmClientsIndexRoute
-  '/api/oauth/google-calendar/return': typeof ApiOauthGoogleCalendarReturnRoute
-  '/api/public/agenda/$token.ics': typeof ApiPublicAgendaTokenDoticsRoute
   '/api/public/cron/reminders': typeof ApiPublicCronRemindersRoute
-  '/api/public/upload/$token': typeof ApiPublicUploadTokenRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -384,41 +247,24 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/cookiebeleid': typeof CookiebeleidRoute
-  '/crm': typeof CrmRouteWithChildren
   '/faq': typeof FaqRoute
   '/over-zadiassure': typeof OverZadiassureRoute
   '/partners': typeof PartnersRoute
   '/privacybeleid': typeof PrivacybeleidRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/uitnodiging': typeof UitnodigingRoute
   '/volmacht': typeof VolmachtRoute
   '/voor-wie': typeof VoorWieRoute
   '/_authenticated/beheer': typeof AuthenticatedBeheerRoute
   '/aanpak/$slug': typeof AanpakSlugRoute
   '/begeleiding/$slug': typeof BegeleidingSlugRoute
-  '/crm/agenda': typeof CrmAgendaRoute
-  '/crm/inbox': typeof CrmInboxRoute
-  '/crm/mandates': typeof CrmMandatesRoute
-  '/crm/settings': typeof CrmSettingsRoute
-  '/crm/team': typeof CrmTeamRoute
   '/documenten/$slug': typeof DocumentenSlugRoute
-  '/documenten/$token': typeof DocumentenTokenRoute
   '/kenniscentrum/$slug': typeof KenniscentrumSlugRoute
   '/wetgeving/$slug': typeof WetgevingSlugRoute
   '/begeleiding/': typeof BegeleidingIndexRoute
-  '/crm/': typeof CrmIndexRoute
   '/documenten/': typeof DocumentenIndexRoute
   '/kenniscentrum/': typeof KenniscentrumIndexRoute
   '/wetgeving/': typeof WetgevingIndexRoute
-  '/crm/cases/$id': typeof CrmCasesIdRoute
-  '/crm/clients/$id': typeof CrmClientsIdRoute
-  '/crm/print/$id': typeof CrmPrintIdRoute
-  '/oauth/google/return': typeof OauthGoogleReturnRoute
-  '/crm/clients/': typeof CrmClientsIndexRoute
-  '/api/oauth/google-calendar/return': typeof ApiOauthGoogleCalendarReturnRoute
-  '/api/public/agenda/$token.ics': typeof ApiPublicAgendaTokenDoticsRoute
   '/api/public/cron/reminders': typeof ApiPublicCronRemindersRoute
-  '/api/public/upload/$token': typeof ApiPublicUploadTokenRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -432,41 +278,24 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/cookiebeleid'
-    | '/crm'
     | '/faq'
     | '/over-zadiassure'
     | '/partners'
     | '/privacybeleid'
     | '/sitemap.xml'
-    | '/uitnodiging'
     | '/volmacht'
     | '/voor-wie'
     | '/beheer'
     | '/aanpak/$slug'
     | '/begeleiding/$slug'
-    | '/crm/agenda'
-    | '/crm/inbox'
-    | '/crm/mandates'
-    | '/crm/settings'
-    | '/crm/team'
     | '/documenten/$slug'
-    | '/documenten/$token'
     | '/kenniscentrum/$slug'
     | '/wetgeving/$slug'
     | '/begeleiding/'
-    | '/crm/'
     | '/documenten/'
     | '/kenniscentrum/'
     | '/wetgeving/'
-    | '/crm/cases/$id'
-    | '/crm/clients/$id'
-    | '/crm/print/$id'
-    | '/oauth/google/return'
-    | '/crm/clients/'
-    | '/api/oauth/google-calendar/return'
-    | '/api/public/agenda/$token.ics'
     | '/api/public/cron/reminders'
-    | '/api/public/upload/$token'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -483,35 +312,19 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacybeleid'
     | '/sitemap.xml'
-    | '/uitnodiging'
     | '/volmacht'
     | '/voor-wie'
     | '/beheer'
     | '/aanpak/$slug'
     | '/begeleiding/$slug'
-    | '/crm/agenda'
-    | '/crm/inbox'
-    | '/crm/mandates'
-    | '/crm/settings'
-    | '/crm/team'
     | '/documenten/$slug'
-    | '/documenten/$token'
     | '/kenniscentrum/$slug'
     | '/wetgeving/$slug'
     | '/begeleiding'
-    | '/crm'
     | '/documenten'
     | '/kenniscentrum'
     | '/wetgeving'
-    | '/crm/cases/$id'
-    | '/crm/clients/$id'
-    | '/crm/print/$id'
-    | '/oauth/google/return'
-    | '/crm/clients'
-    | '/api/oauth/google-calendar/return'
-    | '/api/public/agenda/$token.ics'
     | '/api/public/cron/reminders'
-    | '/api/public/upload/$token'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -524,41 +337,24 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/cookiebeleid'
-    | '/crm'
     | '/faq'
     | '/over-zadiassure'
     | '/partners'
     | '/privacybeleid'
     | '/sitemap.xml'
-    | '/uitnodiging'
     | '/volmacht'
     | '/voor-wie'
     | '/_authenticated/beheer'
     | '/aanpak/$slug'
     | '/begeleiding/$slug'
-    | '/crm/agenda'
-    | '/crm/inbox'
-    | '/crm/mandates'
-    | '/crm/settings'
-    | '/crm/team'
     | '/documenten/$slug'
-    | '/documenten/$token'
     | '/kenniscentrum/$slug'
     | '/wetgeving/$slug'
     | '/begeleiding/'
-    | '/crm/'
     | '/documenten/'
     | '/kenniscentrum/'
     | '/wetgeving/'
-    | '/crm/cases/$id'
-    | '/crm/clients/$id'
-    | '/crm/print/$id'
-    | '/oauth/google/return'
-    | '/crm/clients/'
-    | '/api/oauth/google-calendar/return'
-    | '/api/public/agenda/$token.ics'
     | '/api/public/cron/reminders'
-    | '/api/public/upload/$token'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -572,30 +368,23 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   CookiebeleidRoute: typeof CookiebeleidRoute
-  CrmRoute: typeof CrmRouteWithChildren
   FaqRoute: typeof FaqRoute
   OverZadiassureRoute: typeof OverZadiassureRoute
   PartnersRoute: typeof PartnersRoute
   PrivacybeleidRoute: typeof PrivacybeleidRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  UitnodigingRoute: typeof UitnodigingRoute
   VolmachtRoute: typeof VolmachtRoute
   VoorWieRoute: typeof VoorWieRoute
   AanpakSlugRoute: typeof AanpakSlugRoute
   BegeleidingSlugRoute: typeof BegeleidingSlugRoute
   DocumentenSlugRoute: typeof DocumentenSlugRoute
-  DocumentenTokenRoute: typeof DocumentenTokenRoute
   KenniscentrumSlugRoute: typeof KenniscentrumSlugRoute
   WetgevingSlugRoute: typeof WetgevingSlugRoute
   BegeleidingIndexRoute: typeof BegeleidingIndexRoute
   DocumentenIndexRoute: typeof DocumentenIndexRoute
   KenniscentrumIndexRoute: typeof KenniscentrumIndexRoute
   WetgevingIndexRoute: typeof WetgevingIndexRoute
-  OauthGoogleReturnRoute: typeof OauthGoogleReturnRoute
-  ApiOauthGoogleCalendarReturnRoute: typeof ApiOauthGoogleCalendarReturnRoute
-  ApiPublicAgendaTokenDoticsRoute: typeof ApiPublicAgendaTokenDoticsRoute
   ApiPublicCronRemindersRoute: typeof ApiPublicCronRemindersRoute
-  ApiPublicUploadTokenRoute: typeof ApiPublicUploadTokenRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -652,13 +441,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiebeleidRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/crm': {
-      id: '/crm'
-      path: '/crm'
-      fullPath: '/crm'
-      preLoaderRoute: typeof CrmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -692,13 +474,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/uitnodiging': {
-      id: '/uitnodiging'
-      path: '/uitnodiging'
-      fullPath: '/uitnodiging'
-      preLoaderRoute: typeof UitnodigingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/volmacht': {
@@ -743,48 +518,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BegeleidingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/crm/': {
-      id: '/crm/'
-      path: '/'
-      fullPath: '/crm/'
-      preLoaderRoute: typeof CrmIndexRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/agenda': {
-      id: '/crm/agenda'
-      path: '/agenda'
-      fullPath: '/crm/agenda'
-      preLoaderRoute: typeof CrmAgendaRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/inbox': {
-      id: '/crm/inbox'
-      path: '/inbox'
-      fullPath: '/crm/inbox'
-      preLoaderRoute: typeof CrmInboxRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/mandates': {
-      id: '/crm/mandates'
-      path: '/mandates'
-      fullPath: '/crm/mandates'
-      preLoaderRoute: typeof CrmMandatesRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/settings': {
-      id: '/crm/settings'
-      path: '/settings'
-      fullPath: '/crm/settings'
-      preLoaderRoute: typeof CrmSettingsRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/team': {
-      id: '/crm/team'
-      path: '/team'
-      fullPath: '/crm/team'
-      preLoaderRoute: typeof CrmTeamRouteImport
-      parentRoute: typeof CrmRoute
-    }
     '/documenten/': {
       id: '/documenten/'
       path: '/documenten'
@@ -797,13 +530,6 @@ declare module '@tanstack/react-router' {
       path: '/documenten/$slug'
       fullPath: '/documenten/$slug'
       preLoaderRoute: typeof DocumentenSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/documenten/$token': {
-      id: '/documenten/$token'
-      path: '/documenten/$token'
-      fullPath: '/documenten/$token'
-      preLoaderRoute: typeof DocumentenTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kenniscentrum/': {
@@ -834,67 +560,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WetgevingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/crm/cases/$id': {
-      id: '/crm/cases/$id'
-      path: '/cases/$id'
-      fullPath: '/crm/cases/$id'
-      preLoaderRoute: typeof CrmCasesIdRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/clients/': {
-      id: '/crm/clients/'
-      path: '/clients'
-      fullPath: '/crm/clients/'
-      preLoaderRoute: typeof CrmClientsIndexRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/clients/$id': {
-      id: '/crm/clients/$id'
-      path: '/clients/$id'
-      fullPath: '/crm/clients/$id'
-      preLoaderRoute: typeof CrmClientsIdRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/print/$id': {
-      id: '/crm/print/$id'
-      path: '/print/$id'
-      fullPath: '/crm/print/$id'
-      preLoaderRoute: typeof CrmPrintIdRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/oauth/google/return': {
-      id: '/oauth/google/return'
-      path: '/oauth/google/return'
-      fullPath: '/oauth/google/return'
-      preLoaderRoute: typeof OauthGoogleReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/oauth/google-calendar/return': {
-      id: '/api/oauth/google-calendar/return'
-      path: '/api/oauth/google-calendar/return'
-      fullPath: '/api/oauth/google-calendar/return'
-      preLoaderRoute: typeof ApiOauthGoogleCalendarReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/agenda/$token.ics': {
-      id: '/api/public/agenda/$token.ics'
-      path: '/api/public/agenda/$token.ics'
-      fullPath: '/api/public/agenda/$token.ics'
-      preLoaderRoute: typeof ApiPublicAgendaTokenDoticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/cron/reminders': {
       id: '/api/public/cron/reminders'
       path: '/api/public/cron/reminders'
       fullPath: '/api/public/cron/reminders'
       preLoaderRoute: typeof ApiPublicCronRemindersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/upload/$token': {
-      id: '/api/public/upload/$token'
-      path: '/api/public/upload/$token'
-      fullPath: '/api/public/upload/$token'
-      preLoaderRoute: typeof ApiPublicUploadTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/auth/preview': {
@@ -932,34 +602,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface CrmRouteChildren {
-  CrmAgendaRoute: typeof CrmAgendaRoute
-  CrmInboxRoute: typeof CrmInboxRoute
-  CrmMandatesRoute: typeof CrmMandatesRoute
-  CrmSettingsRoute: typeof CrmSettingsRoute
-  CrmTeamRoute: typeof CrmTeamRoute
-  CrmIndexRoute: typeof CrmIndexRoute
-  CrmCasesIdRoute: typeof CrmCasesIdRoute
-  CrmClientsIdRoute: typeof CrmClientsIdRoute
-  CrmPrintIdRoute: typeof CrmPrintIdRoute
-  CrmClientsIndexRoute: typeof CrmClientsIndexRoute
-}
-
-const CrmRouteChildren: CrmRouteChildren = {
-  CrmAgendaRoute: CrmAgendaRoute,
-  CrmInboxRoute: CrmInboxRoute,
-  CrmMandatesRoute: CrmMandatesRoute,
-  CrmSettingsRoute: CrmSettingsRoute,
-  CrmTeamRoute: CrmTeamRoute,
-  CrmIndexRoute: CrmIndexRoute,
-  CrmCasesIdRoute: CrmCasesIdRoute,
-  CrmClientsIdRoute: CrmClientsIdRoute,
-  CrmPrintIdRoute: CrmPrintIdRoute,
-  CrmClientsIndexRoute: CrmClientsIndexRoute,
-}
-
-const CrmRouteWithChildren = CrmRoute._addFileChildren(CrmRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -969,30 +611,23 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   CookiebeleidRoute: CookiebeleidRoute,
-  CrmRoute: CrmRouteWithChildren,
   FaqRoute: FaqRoute,
   OverZadiassureRoute: OverZadiassureRoute,
   PartnersRoute: PartnersRoute,
   PrivacybeleidRoute: PrivacybeleidRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  UitnodigingRoute: UitnodigingRoute,
   VolmachtRoute: VolmachtRoute,
   VoorWieRoute: VoorWieRoute,
   AanpakSlugRoute: AanpakSlugRoute,
   BegeleidingSlugRoute: BegeleidingSlugRoute,
   DocumentenSlugRoute: DocumentenSlugRoute,
-  DocumentenTokenRoute: DocumentenTokenRoute,
   KenniscentrumSlugRoute: KenniscentrumSlugRoute,
   WetgevingSlugRoute: WetgevingSlugRoute,
   BegeleidingIndexRoute: BegeleidingIndexRoute,
   DocumentenIndexRoute: DocumentenIndexRoute,
   KenniscentrumIndexRoute: KenniscentrumIndexRoute,
   WetgevingIndexRoute: WetgevingIndexRoute,
-  OauthGoogleReturnRoute: OauthGoogleReturnRoute,
-  ApiOauthGoogleCalendarReturnRoute: ApiOauthGoogleCalendarReturnRoute,
-  ApiPublicAgendaTokenDoticsRoute: ApiPublicAgendaTokenDoticsRoute,
   ApiPublicCronRemindersRoute: ApiPublicCronRemindersRoute,
-  ApiPublicUploadTokenRoute: ApiPublicUploadTokenRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { StaffAuthFrame, staffAuthText, useStaffLang } from "@/components/crm-foundation/StaffAuth";
+import { StaffAuthFrame, staffAuthText, useStaffLang } from "@/components/staff/StaffAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { libraryDictionaries } from "@/i18n/library";
@@ -40,14 +40,7 @@ function AuthPage() {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
-        // A pending team invitation takes priority over the dashboard.
-        const invite = window.sessionStorage.getItem("zadiassure.invite");
-        if (invite) {
-          window.sessionStorage.removeItem("zadiassure.invite");
-          void navigate({ to: "/uitnodiging", search: { token: invite }, replace: true });
-          return;
-        }
-        void navigate({ to: "/crm", replace: true });
+        void navigate({ to: "/beheer", replace: true });
       }
 
     });

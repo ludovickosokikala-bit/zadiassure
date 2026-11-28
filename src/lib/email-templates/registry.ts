@@ -17,12 +17,12 @@ export interface TemplateEntry {
  *   import { template as welcomeTemplate } from './welcome'
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
-import { template as documentRequest } from './document-request'
-import { template as instalmentReminder } from './instalment-reminder'
+import { template as contactSubmission } from './contact-submission'
+import { template as contactDigest } from './contact-digest'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
-  'document-request': documentRequest,
-  'instalment-reminder': instalmentReminder,
+  'contact-submission': contactSubmission,
+  'contact-digest': contactDigest,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 }

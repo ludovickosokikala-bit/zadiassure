@@ -151,7 +151,7 @@ export const submitContact = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("form_submissions").insert({
+    const { data: row, error } = await supabaseAdmin.from("form_submissions").insert({
       template_id: null,
       template_slug: "contact",
       status: "new",
@@ -163,7 +163,9 @@ export const submitContact = createServerFn({ method: "POST" })
       message: data.message,
       answers: { city: data.city, topic: data.topic },
       attachments: [],
-    });
-    if (error) return { ok: false as const };
+    }).select("id, created_at").single();
+    if (error || !row) return { ok: false as const };
+    const { notifyOwners } = await import("./contactPdf.server");
+    await notifyOwners({ id: row.id, createdAt: row.created_at, ...data });
     return { ok: true as const };
   });
