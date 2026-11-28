@@ -60,7 +60,7 @@ export const submitRequest = createServerFn({ method: "POST" })
         templateSlug: z.string().trim().min(1).max(120),
         fullName: z.string().trim().min(2).max(120),
         email: z.string().trim().email().max(255),
-        phone: z.string().trim().max(40).default(""),
+        phone: z.string().trim().min(1).max(40),
         language: z.enum(["nl", "fr", "en"]),
         audience: z.string().trim().max(60).default(""),
         message: z.string().trim().max(3000).default(""),
@@ -140,7 +140,7 @@ export const submitContact = createServerFn({ method: "POST" })
       .object({
         fullName: z.string().trim().min(2).max(160),
         email: z.string().trim().email().max(255),
-        phone: z.string().trim().max(40).default(""),
+        phone: z.string().trim().min(1).max(40),
         city: z.string().trim().max(120).default(""),
         audience: z.string().trim().max(60).default(""),
         topic: z.string().trim().max(120).default(""),
