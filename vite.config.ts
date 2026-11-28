@@ -20,6 +20,22 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    plugins: [
+      {
+        // pdf-lib (contact form PDF) is built against tslib 1.x. In the Cloudflare
+        // worker build its "tslib" import resolved to an incompatible CJS/interop
+        // module ("Cannot destructure property '__extends'..."). Point pdf-lib's
+        // tslib imports at tslib's plain ES module build instead. Only affects pdf-lib.
+        name: "pdf-lib-tslib-esm",
+        enforce: "pre" as const,
+        resolveId(source: string, importer?: string) {
+          if (source === "tslib" && importer && /[\\/]@?pdf-lib[\\/]/.test(importer)) {
+            return path.resolve(process.cwd(), "node_modules/tslib/tslib.es6.js");
+          }
+          return null;
+        },
+      },
+    ],
     resolve: {
       alias: {
         "entities/lib/decode.js": path.resolve(process.cwd(), "node_modules/entities/lib/decode.js"),
