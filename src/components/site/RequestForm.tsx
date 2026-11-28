@@ -11,7 +11,6 @@ import { useLanguage } from "@/i18n";
 import { useLib } from "@/i18n/useLibrary";
 import { cn } from "@/lib/utils";
 
-
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"] as const;
 const MAX_BYTES = 8 * 1024 * 1024;
 
@@ -52,7 +51,7 @@ export function RequestForm({ slug, checklist }: { slug: string; checklist: stri
   const schema = z.object({
     fullName: z.string().trim().min(2, f.required).max(120),
     email: z.string().trim().min(1, f.required).max(255).email(f.invalidEmail),
-    phone: z.string().trim().max(40),
+    phone: z.string().trim().min(1, f.required).max(40),
     audience: z.string().min(1, f.required),
     message: z.string().trim().max(3000),
     consent: z.literal(true, { message: f.required }),
@@ -136,11 +135,7 @@ export function RequestForm({ slug, checklist }: { slug: string; checklist: stri
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8"
-      noValidate
-    >
+    <form onSubmit={onSubmit} className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8" noValidate>
       <h3 className="text-xl font-bold text-primary">{lib.forms.formTitle}</h3>
       <p className="mt-2 text-sm text-muted-foreground">{lib.forms.formIntro}</p>
 
@@ -162,7 +157,7 @@ export function RequestForm({ slug, checklist }: { slug: string; checklist: stri
             autoComplete="email"
           />
         </Field>
-        <Field label={f.phone} error={errors["phone"]}>
+        <Field label={f.phone} error={errors["phone"]} required>
           <Input
             value={values.phone}
             onChange={(e) => set("phone", e.target.value)}
